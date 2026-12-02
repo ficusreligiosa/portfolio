@@ -1,20 +1,29 @@
-// Full Portfolio Data & Credentials - Clean & Concise
+// Full Portfolio Data & Credentials
 export const site = {
   first: 'Manav',
   last: 'Singh',
   fullName: 'Manav Singh',
   title: 'Full-Stack Software Engineer & Freelancer',
   currentRole: 'Freelancer',
+  roleSummary: 'Full Stack Developer & Freelancer',
   tagline: 'Building production-grade web systems and high-performance APIs.',
   location: 'Lucknow, UP, India',
   email: 'manavsingh89777@gmail.com',
   phone: '+91 93369 75413',
   phoneRaw: '+919336975413',
-  resume: '/Manav_Singh_SWE.pdf',
+  resume: '/Manav_Singh_Full_Stack_Developer.pdf',
+  resumeFilename: 'Manav_Singh_Full_Stack_Developer.pdf',
   github: 'https://github.com/ficusreligiosa',
   linkedin: 'https://www.linkedin.com/in/manav-singh-669085220',
 
-  intro: 'Full-stack engineer crafting fast, resilient web applications, REST APIs, and database systems. Available for freelance work.',
+  intro:
+    'Full Stack Developer building scalable web applications, backend systems, REST APIs, and database-driven solutions. Experienced in developing and maintaining production applications, business automation tools, and modern web platforms.',
+
+  about: [
+    'Full Stack Developer and MCA student based in Lucknow, India. Experienced in developing and maintaining multiple web applications, internal business systems, attendance and payroll solutions, and modern client-facing websites.',
+    'Previously worked as a Full Stack Developer at Surface Paints Pvt. Ltd., contributing to application development, database management, backend architecture, API integration, and production deployment.',
+    'Focused on building reliable, scalable, maintainable software with clean architecture and intuitive user experiences.',
+  ],
 
   socials: [
     { icon: 'bi-github', label: 'GitHub', url: 'https://github.com/ficusreligiosa' },
@@ -23,13 +32,32 @@ export const site = {
     { icon: 'bi-telephone', label: 'Phone', url: 'tel:+919336975413' },
   ],
 
-  stats: [
-    { value: '4+', label: 'Live Systems' },
-    { value: '100%', label: 'Cloud Uptime' },
-    { value: '25%', label: 'Task Automation' },
-  ],
-
   projects: [
+    {
+      id: 'biopay',
+      title: 'BioPay – Biometric Attendance & Payroll System',
+      subtitle: 'Employee Management & Payroll Platform',
+      badge: 'Live App',
+      category: 'enterprise',
+      url: 'https://biopay-5zy3.onrender.com/login',
+      github: 'https://github.com/ficusreligiosa/biopay',
+      description:
+        'An employee management and attendance platform featuring biometric attendance workflows, employee records, leave tracking, payroll calculations, and reporting.',
+      tags: ['Python', 'Flask', 'MySQL', 'JavaScript', 'Chart.js'],
+      isLive: true,
+    },
+    {
+      id: 'nv-dental',
+      title: 'NV Dental Clinic Website',
+      subtitle: 'Client-Facing Healthcare Web Platform',
+      badge: 'Live Website',
+      category: 'consumer',
+      url: 'https://creative-cendol-6c8018.netlify.app/',
+      description:
+        'A modern dental clinic website featuring doctor profiles, dental services, clinic information, testimonials, gallery, contact information, and appointment booking functionality.',
+      tags: ['React', 'HTML', 'CSS', 'JavaScript', 'Responsive Web Design'],
+      isLive: true,
+    },
     {
       id: 'city-library',
       title: 'City Library',
@@ -38,31 +66,21 @@ export const site = {
       category: 'consumer',
       url: 'https://city-library-y04o.onrender.com/',
       github: 'https://github.com/ficusreligiosa/reading-hub-library',
-      description: 'Check real-time book availability from home, borrow titles digitally, and manage reservations.',
+      description:
+        'Check real-time book availability from home, borrow titles digitally, and manage reservations.',
       tags: ['Flask', 'Python', 'JavaScript', 'MySQL', 'REST API'],
       isLive: true,
     },
     {
-      id: 'hr-central',
-      title: 'HR-Central',
-      subtitle: 'Enterprise HR Management',
-      badge: 'Enterprise Live',
-      category: 'enterprise',
-      url: 'https://hr-central.onrender.com/',
-      github: 'https://github.com/ficusreligiosa',
-      description: 'Centralized employee records, attendance tracking, and role-based access control built for Surface Paints.',
-      tags: ['React', 'Python', 'FastAPI', 'PostgreSQL', 'Docker'],
-      isLive: true,
-    },
-    {
       id: 'costing-software',
-      title: 'Costing & Inventory',
+      title: 'Costing & Inventory Management System',
       subtitle: 'Industrial Formula Engine',
       badge: 'Enterprise Live',
       category: 'enterprise',
       url: 'https://costing-surface-paints.onrender.com/',
-      github: 'https://github.com/ficusreligiosa',
-      description: 'Dynamic recipe costing, raw material inventory reconciliation, and vendor ledgers for Surface Paints.',
+      github: 'https://github.com/ficusreligiosa/costing-surface_paints',
+      description:
+        'Dynamic recipe costing, raw material inventory reconciliation, and vendor ledgers built for Surface Paints.',
       tags: ['Python', 'Relational DB', 'React', 'REST API'],
       isLive: true,
     },
@@ -73,8 +91,9 @@ export const site = {
       badge: 'Live App',
       category: 'consumer',
       url: 'https://realtime-chat-app-eight-steel.vercel.app/',
-      github: 'https://github.com/ficusreligiosa',
-      description: 'Private ephemeral room chat via WebSockets. All messages and rooms permanently self-destruct on exit.',
+      github: 'https://github.com/ficusreligiosa/realtime-chat-app',
+      description:
+        'Private ephemeral room chat via WebSockets. All messages and rooms permanently self-destruct on exit.',
       tags: ['React', 'WebSockets', 'Vercel', 'Tailwind'],
       isLive: true,
     },
@@ -84,47 +103,58 @@ export const site = {
       subtitle: 'Containerized Issue Backend',
       badge: 'Backend / Docker',
       category: 'backend',
-      url: 'https://github.com/ficusreligiosa',
-      github: 'https://github.com/ficusreligiosa',
-      description: 'FastAPI backend with role-based JWT auth, ticket CRUD, and automated pytest test suites.',
-      tags: ['FastAPI', 'SQLAlchemy', 'JWT', 'Docker', 'pytest'],
+      description:
+        'FastAPI backend with role-based JWT auth, ticket CRUD, status tracking, Docker Compose containerization, and pytest test suites.',
+      tags: ['FastAPI', 'SQLAlchemy', 'SQLite', 'JWT', 'Docker', 'pytest'],
+      previewLines: [
+        { text: 'GET /api/v1/tickets HTTP/1.1', className: 'text-cyan' },
+        { text: 'Status: 200 OK · [FastAPI / Docker Compose]', className: 'text-success' },
+        { text: 'Role-based JWT auth & pytest suite', className: 'text-muted' },
+      ],
       isLive: false,
     },
     {
       id: 'sewa-hetu',
-      title: 'Sewa-Hetu',
-      subtitle: 'Local Service Finder',
+      title: 'Sewa-Hetu – Local Service Finder',
+      subtitle: 'Django Service Directory',
       badge: 'Django Platform',
       category: 'consumer',
-      url: 'https://github.com/ficusreligiosa',
-      github: 'https://github.com/ficusreligiosa',
-      description: 'Local service directory with CMS admin portal and geolocation-based search filtering.',
-      tags: ['Django', 'Python', 'MySQL', 'JavaScript'],
+      description:
+        'Django platform with CMS-style admin to manage service listings, providers, and categories with area-based filtering.',
+      tags: ['Django', 'HTML5', 'CSS3', 'JavaScript', 'MySQL'],
+      previewLines: [
+        { text: 'GET /services/?area=lucknow HTTP/1.1', className: 'text-cyan' },
+        { text: 'Status: 200 OK · [Django / MySQL]', className: 'text-success' },
+        { text: 'CMS admin & relational Foreign Key models', className: 'text-muted' },
+      ],
       isLive: false,
     },
   ],
 
   experience: [
     {
-      company: 'Surface Paints Pvt Ltd',
-      role: 'AI & Software Developer Intern (Past)',
-      period: 'May 2026 — Aug 2026',
-      location: 'Lucknow',
-      type: 'Completed',
+      company: 'Independent Contractor',
+      role: 'Freelance Software Engineer',
+      period: 'Present',
+      location: 'Remote / Lucknow',
+      isCurrent: true,
       bullets: [
-        'Architected and shipped internal production platforms (HR-Central & Costing Engine).',
-        'Applied ML automation and data cleaning (pandas, scikit-learn) to manufacturing datasets.',
+        'Building full-stack web applications, internal tools, and APIs with React, Python, and PostgreSQL.',
+        'Designing database schemas, REST APIs, and responsive client-facing web platforms.',
       ],
     },
     {
-      company: 'LearnTrail',
-      role: 'Python Developer Intern',
-      period: 'Jul 2025 — Jan 2026',
-      location: 'Remote',
-      type: 'Completed',
+      company: 'Surface Paints Pvt. Ltd.',
+      role: 'Full Stack Developer',
+      period: '11 January 2025 – 30 November 2026',
+      location: 'Lucknow, India',
       bullets: [
-        'Built 6+ backend modules and 10+ REST endpoints using Python, Flask, and Django.',
-        'Automated repetitive backend tasks using Python scripts, saving 20–25% manual effort.',
+        'Developed and maintained multiple web applications and internal business software.',
+        'Developed BioPay, an employee management platform with biometric attendance workflows, leave tracking, payroll calculations, and reporting.',
+        'Worked on attendance processing, mock-device punch simulation, and CSV/Excel imports.',
+        'Developed backend systems, REST APIs, database structures, and frontend interfaces.',
+        'Worked with Python, Flask, Django, FastAPI, React, PostgreSQL, MySQL, JavaScript, and related technologies.',
+        'Improved application reliability, security, and performance.',
       ],
     },
   ],
@@ -138,48 +168,50 @@ export const site = {
     {
       degree: 'Bachelor of Computer Applications (BCA)',
       institution: 'SRMCEM, Lucknow',
-      period: '2022 — 2025 · 76%',
+      period: '2022 – 2025 · 76%',
     },
   ],
 
   certifications: [
     {
+      title: 'AWS Solutions Architecture Job Simulation',
+      issuer: 'Forage',
+    },
+    {
+      title: 'JPMorgan Chase Software Engineering Virtual Experience',
+      issuer: 'Forage',
+    },
+    {
       title: 'MERN Stack Training',
-      issuer: 'IIT Kanpur (E&ICT Academy)',
-      badge: 'IIT Kanpur',
-    },
-    {
-      title: 'AWS Solutions Architecture',
-      issuer: 'Forage',
-      badge: 'AWS',
-    },
-    {
-      title: 'JPMorgan Chase Software Engineering',
-      issuer: 'Forage',
-      badge: 'JPMorgan',
+      issuer: 'E&ICT Academy, IIT Kanpur · Jul 2024 – Aug 2024',
     },
   ],
 
   skills: [
     {
-      category: 'Backend & APIs',
-      icon: 'bi-server',
-      items: ['Python', 'FastAPI', 'Django', 'Flask', 'REST APIs', 'Node.js', 'JWT'],
+      category: 'Frontend Development',
+      icon: 'bi-laptop',
+      items: ['HTML5', 'CSS3', 'JavaScript ES6+', 'React.js', 'Tailwind CSS'],
     },
     {
-      category: 'Frontend & UI',
-      icon: 'bi-laptop',
-      items: ['React.js', 'JavaScript', 'HTML5/CSS3', 'Tailwind', 'Bootstrap 5'],
+      category: 'Backend Development',
+      icon: 'bi-server',
+      items: ['Python', 'Flask', 'Django', 'FastAPI', 'Node.js', 'Express.js', 'REST APIs'],
     },
     {
       category: 'Databases',
       icon: 'bi-database',
-      items: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB', 'SQLAlchemy'],
+      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLite', 'Supabase'],
     },
     {
-      category: 'DevOps & Tools',
+      category: 'Tools & Deployment',
       icon: 'bi-terminal',
-      items: ['Docker', 'Git/GitHub', 'pytest', 'Linux', 'Postman'],
+      items: ['Git', 'GitHub', 'Docker', 'Docker Compose', 'Postman', 'Linux', 'Render', 'Netlify', 'Vercel'],
+    },
+    {
+      category: 'Data & Automation',
+      icon: 'bi-cpu',
+      items: ['Pandas', 'Scikit-learn', 'Python Automation', 'Google Apps Script'],
     },
   ],
 }

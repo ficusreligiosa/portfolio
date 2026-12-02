@@ -1,16 +1,35 @@
 import { useState, useEffect } from 'react'
 import { site } from './data'
 import portrait from './assets/manav.png'
+import imgBiopay from './assets/project-biopay.png'
+import imgNvDental from './assets/project-nv-dental.png'
 import imgCityLibrary from './assets/project-city-library.png'
 import imgGhostwire from './assets/project-ghostwire.png'
-import imgHrCentral from './assets/project-hr-central.png'
 import imgCosting from './assets/project-costing.png'
 
 const projectPreviews = {
+  biopay: imgBiopay,
+  'nv-dental': imgNvDental,
   'city-library': imgCityLibrary,
   'ghostwire-chat': imgGhostwire,
-  'hr-central': imgHrCentral,
   'costing-software': imgCosting,
+}
+
+const PROJECT_FILTERS = [
+  { id: 'all', label: 'All', match: () => true },
+  { id: 'live', label: 'Live Apps', match: (p) => Boolean(p.isLive), hasDot: true },
+  { id: 'enterprise', label: 'Enterprise', match: (p) => p.category === 'enterprise' },
+  { id: 'consumer', label: 'Consumer', match: (p) => p.category === 'consumer' },
+  { id: 'backend', label: 'APIs', match: (p) => p.category === 'backend' },
+]
+
+function ResumeLink({ href, filename, className, iconClass = 'bi bi-download', label = 'Download Resume' }) {
+  return (
+    <a href={href} className={className} download={filename}>
+      <i className={iconClass} />
+      <span>{label}</span>
+    </a>
+  )
 }
 
 export default function App() {
@@ -78,15 +97,17 @@ export default function App() {
     return () => observer.disconnect()
   }, [projectFilter, data])
 
+  const projects = data.projects || []
+  const liveCount = projects.filter((p) => p.isLive).length
+  const dynamicStats = [
+    { value: String(liveCount), label: 'Live Deployed Apps' },
+    { value: String(projects.length), label: 'Featured Projects' },
+    { value: String((data.skills || []).length), label: 'Core Skill Domains' },
+  ]
+
   // Filtered projects
-  const filteredProjects = (data.projects || []).filter((p) => {
-    if (projectFilter === 'all') return true
-    if (projectFilter === 'live') return p.isLive
-    if (projectFilter === 'enterprise') return p.category === 'enterprise'
-    if (projectFilter === 'consumer') return p.category === 'consumer'
-    if (projectFilter === 'backend') return p.category === 'backend'
-    return true
-  })
+  const activeFilterDef = PROJECT_FILTERS.find((f) => f.id === projectFilter) || PROJECT_FILTERS[0]
+  const filteredProjects = projects.filter(activeFilterDef.match)
 
   return (
     <>
@@ -155,10 +176,13 @@ export default function App() {
           </ul>
 
           <div className="nav-actions d-none d-sm-flex">
-            <a href={data.resume} className="btn-secondary-custom btn-sm-custom" download="Manav_Singh_SWE.pdf">
-              <i className="bi bi-file-earmark-pdf" />
-              <span>Resume</span>
-            </a>
+            <ResumeLink
+              href={data.resume}
+              filename={data.resumeFilename}
+              className="btn-secondary-custom btn-sm-custom"
+              iconClass="bi bi-file-earmark-pdf"
+              label="Resume"
+            />
             <a href={`mailto:${data.email}`} className="btn-primary-custom btn-sm-custom">
               <i className="bi bi-envelope" />
               <span>Hire Me</span>
@@ -170,7 +194,7 @@ export default function App() {
       {/* Hero Section */}
       <header id="home" className="hero-wrapper position-relative">
         <div className="container position-relative">
-          <div className="row align-items-center g-5">
+          <div className="row align-items-center g-4 g-lg-5">
             {/* Left Content */}
             <div className="col-lg-6">
               <h1 className="hero-title mt-0">
@@ -198,10 +222,11 @@ export default function App() {
                     <span>{copiedEmail ? 'Email Copied!' : 'Copy Email'}</span>
                   </button>
 
-                  <a href={data.resume} className="btn-cyan-custom" download="Manav_Singh_SWE.pdf">
-                    <i className="bi bi-download" />
-                    <span>Download Resume</span>
-                  </a>
+                  <ResumeLink
+                    href={data.resume}
+                    filename={data.resumeFilename}
+                    className="btn-cyan-custom"
+                  />
                 </div>
 
                 <div className="d-flex flex-wrap align-items-center gap-3 pt-2">
@@ -250,10 +275,11 @@ export default function App() {
                     <span>{copiedEmail ? 'Email Copied!' : 'Copy Email'}</span>
                   </button>
 
-                  <a href={data.resume} className="btn-cyan-custom flex-grow-1 text-center" download="Manav_Singh_SWE.pdf">
-                    <i className="bi bi-download me-1" />
-                    <span>Download Resume</span>
-                  </a>
+                  <ResumeLink
+                    href={data.resume}
+                    filename={data.resumeFilename}
+                    className="btn-cyan-custom flex-grow-1 text-center"
+                  />
                 </div>
 
                 <div className="d-flex flex-wrap align-items-center justify-content-center gap-3 pt-2">
@@ -290,7 +316,7 @@ export default function App() {
       <section className="stats-banner">
         <div className="container">
           <div className="row g-4">
-            {(data.stats || []).map((st, idx) => (
+            {dynamicStats.map((st, idx) => (
               <div className={`col-md-4 reveal reveal-delay-${idx + 1}`} key={st.label}>
                 <div className="stat-item">
                   <div className="stat-value">{st.value}</div>
@@ -316,37 +342,22 @@ export default function App() {
 
           {/* Category Filter Tabs */}
           <div className="project-filter-bar reveal reveal-delay-1 mb-4">
-            <button
-              className={`filter-tab-btn ${projectFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setProjectFilter('all')}
-            >
-              All ({(data.projects || []).length})
-            </button>
-            <button
-              className={`filter-tab-btn ${projectFilter === 'live' ? 'active' : ''}`}
-              onClick={() => setProjectFilter('live')}
-            >
-              <span className="status-dot d-inline-block me-1" style={{ width: 6, height: 6 }} />
-              Live Apps ({(data.projects || []).filter((p) => p.isLive).length})
-            </button>
-            <button
-              className={`filter-tab-btn ${projectFilter === 'enterprise' ? 'active' : ''}`}
-              onClick={() => setProjectFilter('enterprise')}
-            >
-              Enterprise ({(data.projects || []).filter((p) => p.category === 'enterprise').length})
-            </button>
-            <button
-              className={`filter-tab-btn ${projectFilter === 'consumer' ? 'active' : ''}`}
-              onClick={() => setProjectFilter('consumer')}
-            >
-              Consumer ({(data.projects || []).filter((p) => p.category === 'consumer').length})
-            </button>
-            <button
-              className={`filter-tab-btn ${projectFilter === 'backend' ? 'active' : ''}`}
-              onClick={() => setProjectFilter('backend')}
-            >
-              APIs ({(data.projects || []).filter((p) => p.category === 'backend').length})
-            </button>
+            {PROJECT_FILTERS.map((f) => {
+              const count = projects.filter(f.match).length
+              if (count === 0 && f.id !== 'all') return null
+              return (
+                <button
+                  key={f.id}
+                  className={`filter-tab-btn ${projectFilter === f.id ? 'active' : ''}`}
+                  onClick={() => setProjectFilter(f.id)}
+                >
+                  {f.hasDot && (
+                    <span className="status-dot d-inline-block me-1" style={{ width: 6, height: 6 }} />
+                  )}
+                  {f.label} ({count})
+                </button>
+              )
+            })}
           </div>
 
           {/* Project Grid */}
@@ -384,9 +395,15 @@ export default function App() {
                           <span className="project-preview-url">{p.title}</span>
                         </div>
                         <div className="project-preview-code">
-                          <div className="text-cyan">GET /api/v1/{p.id} HTTP/1.1</div>
-                          <div className="text-success">Status: 200 OK · [FastAPI / Docker]</div>
-                          <div className="text-muted" style={{ fontSize: '0.72rem' }}>pytest passed</div>
+                          {(p.previewLines || []).map((line, lineIdx) => (
+                            <div
+                              key={lineIdx}
+                              className={line.className}
+                              style={lineIdx === 2 ? { fontSize: '0.72rem' } : undefined}
+                            >
+                              {line.text}
+                            </div>
+                          ))}
                         </div>
                       </div>
                     )}
@@ -420,33 +437,35 @@ export default function App() {
                     </div>
 
                     {/* Action Links */}
-                    <div className="project-actions pt-2">
-                      {p.isLive && p.url && (
-                        <a
-                          href={p.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="launch-btn"
-                          title="Open Live Web Application"
-                        >
-                          <span>Live App</span>
-                          <i className="bi bi-box-arrow-up-right" />
-                        </a>
-                      )}
+                    {((p.isLive && p.url) || p.github) && (
+                      <div className="project-actions pt-2">
+                        {p.isLive && p.url && (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="launch-btn"
+                            title="Open Live Web Application"
+                          >
+                            <span>Live App</span>
+                            <i className="bi bi-box-arrow-up-right" />
+                          </a>
+                        )}
 
-                      {p.github && (
-                        <a
-                          href={p.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="github-btn"
-                          title="View Source on GitHub"
-                        >
-                          <i className="bi bi-github" />
-                          <span>Code</span>
-                        </a>
-                      )}
-                    </div>
+                        {p.github && (
+                          <a
+                            href={p.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="github-btn"
+                            title="View Source on GitHub"
+                          >
+                            <i className="bi bi-github" />
+                            <span>Code</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -466,13 +485,20 @@ export default function App() {
 
           <div className="row g-4">
             <div className="col-lg-8 reveal">
-              <div className="about-content-card h-100">
-                <p className="text-white fs-5 mb-3 fw-semibold">
-                  Freelance software engineer & MCA student based in Lucknow.
-                </p>
-                <p className="text-muted-custom mb-0" style={{ lineHeight: 1.7, fontSize: '0.98rem' }}>
-                  I build web platforms, backend systems, and internal operational tools. Previously engineered production software for Surface Paints (HR-Central & Industrial Costing Engine). Focused on solid database design, clean REST APIs, and fast, intuitive user experiences.
-                </p>
+              <div className="about-content-card h-100 d-flex flex-column justify-content-center">
+                {(data.about || []).map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className={
+                      idx === 0
+                        ? 'text-white fs-5 mb-3 fw-semibold'
+                        : `text-muted-custom ${idx === (data.about || []).length - 1 ? 'mb-0' : 'mb-3'}`
+                    }
+                    style={idx === 0 ? { lineHeight: 1.5 } : { lineHeight: 1.7, fontSize: '0.98rem' }}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             </div>
 
@@ -483,7 +509,7 @@ export default function App() {
                   <div>
                     <div className="text-white fw-semibold" style={{ fontSize: '0.9rem' }}>Role</div>
                     <div className="font-mono text-cyan" style={{ fontSize: '0.8rem' }}>
-                      {data.currentRole || 'Freelance SWE'}
+                      {data.roleSummary || data.currentRole || 'Full Stack Developer'}
                     </div>
                   </div>
                 </div>
@@ -519,30 +545,15 @@ export default function App() {
           <div className="row g-4">
             <div className="col-lg-8">
               <div className="timeline-track">
-                {/* Current Freelance entry */}
-                <div className="timeline-entry reveal">
-                  <div className="timeline-node" />
-                  <div className="timeline-card" style={{ borderColor: 'rgba(56, 189, 248, 0.35)' }}>
-                    <div className="timeline-header">
-                      <div className="timeline-role text-cyan">Freelance Software Engineer</div>
-                      <div className="timeline-period">Present</div>
-                    </div>
-                    <div className="timeline-company">
-                      <span className="text-white fw-semibold">Independent Contractor</span> · Remote / Lucknow
-                    </div>
-                    <ul className="timeline-bullets mb-0">
-                      <li>Building full-stack web applications, internal tools, and APIs with React, Python, and PostgreSQL.</li>
-                      <li>Consulting on database migrations, performance tuning, and operational workflow automation.</li>
-                    </ul>
-                  </div>
-                </div>
-
                 {(data.experience || []).map((exp, idx) => (
-                  <div className={`timeline-entry reveal reveal-delay-${idx + 1}`} key={exp.company}>
+                  <div className={`timeline-entry reveal ${idx > 0 ? `reveal-delay-${idx}` : ''}`} key={exp.company}>
                     <div className="timeline-node" />
-                    <div className="timeline-card">
+                    <div
+                      className="timeline-card"
+                      style={exp.isCurrent ? { borderColor: 'rgba(56, 189, 248, 0.35)' } : undefined}
+                    >
                       <div className="timeline-header">
-                        <div className="timeline-role">{exp.role}</div>
+                        <div className={`timeline-role ${exp.isCurrent ? 'text-cyan' : ''}`}>{exp.role}</div>
                         <div className="timeline-period">{exp.period}</div>
                       </div>
                       <div className="timeline-company">
@@ -606,9 +617,9 @@ export default function App() {
             <h2 className="section-heading mb-4">Core Competencies</h2>
           </div>
 
-          <div className="row g-4">
+          <div className="row g-4 justify-content-center">
             {(data.skills || []).map((s, idx) => (
-              <div className={`col-md-6 col-lg-3 reveal reveal-delay-${idx + 1}`} key={s.category}>
+              <div className={`col-md-6 col-lg-4 reveal reveal-delay-${(idx % 4) + 1}`} key={s.category}>
                 <div className="skill-card">
                   <div className="skill-icon-wrap">
                     <i className={`bi ${s.icon}`} />
@@ -712,10 +723,12 @@ export default function App() {
 
             {/* Resume Button */}
             <div className="mt-4">
-              <a href={data.resume} className="btn-cyan-custom" download="Manav_Singh_SWE.pdf">
-                <i className="bi bi-file-earmark-pdf me-2" />
-                <span>Download Resume</span>
-              </a>
+              <ResumeLink
+                href={data.resume}
+                filename={data.resumeFilename}
+                className="btn-cyan-custom"
+                iconClass="bi bi-file-earmark-pdf me-2"
+              />
             </div>
           </div>
         </section>
@@ -728,13 +741,13 @@ export default function App() {
             <span>© {new Date().getFullYear()} {data.fullName}. Freelance Software Engineer.</span>
           </div>
 
-          <div className="d-flex gap-4 font-mono text-muted-custom" style={{ fontSize: '0.8rem' }}>
+          <div className="d-flex flex-wrap gap-2 gap-sm-4 font-mono text-muted-custom" style={{ fontSize: '0.8rem' }}>
             <span>{data.location}</span>
-            <span>·</span>
+            <span className="d-none d-sm-inline">·</span>
             <a href={`mailto:${data.email}`} className="text-muted-custom text-decoration-none">
               {data.email}
             </a>
-            <span>·</span>
+            <span className="d-none d-sm-inline">·</span>
             <a href={`tel:${data.phoneRaw || data.phone}`} className="text-muted-custom text-decoration-none">
               {data.phone}
             </a>
