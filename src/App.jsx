@@ -3,16 +3,12 @@ import { site } from './data'
 import portrait from './assets/manav.png'
 import imgBiopay from './assets/project-biopay.png'
 import imgNvDental from './assets/project-nv-dental.png'
-import imgCityLibrary from './assets/project-city-library.png'
 import imgGhostwire from './assets/project-ghostwire.png'
-import imgCosting from './assets/project-costing.png'
 
 const projectPreviews = {
   biopay: imgBiopay,
   'nv-dental': imgNvDental,
-  'city-library': imgCityLibrary,
   'ghostwire-chat': imgGhostwire,
-  'costing-software': imgCosting,
 }
 
 const PROJECT_FILTERS = [
@@ -98,9 +94,8 @@ export default function App() {
   }, [projectFilter, data])
 
   const projects = data.projects || []
-  const liveCount = projects.filter((p) => p.isLive).length
   const dynamicStats = [
-    { value: String(liveCount), label: 'Live Deployed Apps' },
+    { value: '8+', label: 'Live Deployed Apps' },
     { value: String(projects.length), label: 'Featured Projects' },
     { value: String((data.skills || []).length), label: 'Core Skill Domains' },
   ]

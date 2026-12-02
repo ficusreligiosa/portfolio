@@ -59,32 +59,6 @@ export const site = {
       isLive: true,
     },
     {
-      id: 'city-library',
-      title: 'City Library',
-      subtitle: 'Online Book Reservation',
-      badge: 'Live App',
-      category: 'consumer',
-      url: 'https://city-library-y04o.onrender.com/',
-      github: 'https://github.com/ficusreligiosa/reading-hub-library',
-      description:
-        'Check real-time book availability from home, borrow titles digitally, and manage reservations.',
-      tags: ['Flask', 'Python', 'JavaScript', 'MySQL', 'REST API'],
-      isLive: true,
-    },
-    {
-      id: 'costing-software',
-      title: 'Costing & Inventory Management System',
-      subtitle: 'Industrial Formula Engine',
-      badge: 'Enterprise Live',
-      category: 'enterprise',
-      url: 'https://costing-surface-paints.onrender.com/',
-      github: 'https://github.com/ficusreligiosa/costing-surface_paints',
-      description:
-        'Dynamic recipe costing, raw material inventory reconciliation, and vendor ledgers built for Surface Paints.',
-      tags: ['Python', 'Relational DB', 'React', 'REST API'],
-      isLive: true,
-    },
-    {
       id: 'ghostwire-chat',
       title: 'GhostWire Chat',
       subtitle: 'Self-Destructing Rooms',
@@ -96,6 +70,22 @@ export const site = {
         'Private ephemeral room chat via WebSockets. All messages and rooms permanently self-destruct on exit.',
       tags: ['React', 'WebSockets', 'Vercel', 'Tailwind'],
       isLive: true,
+    },
+    {
+      id: 'sample-management-system',
+      title: 'Sample Management System',
+      subtitle: 'Role-Based Enterprise Platform',
+      badge: 'Enterprise System',
+      category: 'enterprise',
+      description:
+        'Full-stack system supporting admin, data-entry, calculation, and salesperson roles to manage approximately 2,967 parties and 1,488 historical samples.',
+      tags: ['Flask', 'React', 'PostgreSQL', 'Railway', 'Vercel'],
+      previewLines: [
+        { text: 'ROLES: admin | data-entry | calculation | salesperson', className: 'text-cyan' },
+        { text: 'Stack: [Flask / React / PostgreSQL]', className: 'text-success' },
+        { text: '~2,967 parties & 1,488 historical samples', className: 'text-muted' },
+      ],
+      isLive: false,
     },
     {
       id: 'ticket-management-api',
