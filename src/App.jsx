@@ -3,11 +3,13 @@ import { site } from './data'
 import portrait from './assets/manav.png'
 import imgBiopay from './assets/project-biopay.png'
 import imgNvDental from './assets/project-nv-dental.png'
+import imgPowderCoating from './assets/project-powder-coating.png'
 import imgGhostwire from './assets/project-ghostwire.png'
 
 const projectPreviews = {
   biopay: imgBiopay,
   'nv-dental': imgNvDental,
+  'powder-coating-tool': imgPowderCoating,
   'ghostwire-chat': imgGhostwire,
 }
 

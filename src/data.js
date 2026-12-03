@@ -59,6 +59,19 @@ export const site = {
       isLive: true,
     },
     {
+      id: 'powder-coating-tool',
+      title: 'Surface Paints – Powder Coating Operations',
+      subtitle: 'Sample Telemetry & Dispatch Tracking',
+      badge: 'Enterprise Live',
+      category: 'enterprise',
+      url: 'https://powder-coating-tool.vercel.app/',
+      github: 'https://github.com/ficusreligiosa/powder-coating-tool',
+      description:
+        'Operations platform for Surface Paints to manage sample requests, completion queues, dispatch telemetry, and party order conversion across territories.',
+      tags: ['React', 'Flask', 'PostgreSQL', 'Tailwind CSS', 'JWT'],
+      isLive: true,
+    },
+    {
       id: 'ghostwire-chat',
       title: 'GhostWire Chat',
       subtitle: 'Self-Destructing Rooms',
