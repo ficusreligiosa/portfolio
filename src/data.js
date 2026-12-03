@@ -60,7 +60,7 @@ export const site = {
     },
     {
       id: 'powder-coating-tool',
-      title: 'Surface Paints – Powder Coating Operations',
+      title: 'Powder Coating Operations',
       subtitle: 'Sample Telemetry & Dispatch Tracking',
       badge: 'Enterprise Live',
       category: 'enterprise',
